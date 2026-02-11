@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aira, Will You Be My Valentine? 🧡</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9966, #ff5e62);
+        overflow: hidden;
+        text-align: center;
+        transition: background 1s ease;
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        color: white;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .counter {
+        color: white;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+    }
+
+    .buttons {
+        position: relative;
+        height: 200px;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: #ff7b00;
+        color: white;
+        transform: scale(1);
+    }
+
+    #noBtn {
+        background-color: white;
+        color: #ff7b00;
+        position: absolute;
+        transform: scale(1);
+    }
+
+    #message {
+        font-size: 2rem;
+        color: white;
+        margin-top: 20px;
+        display: none;
+        animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+        0% { transform: scale(0); }
+        100% { transform: scale(1); }
+    }
+
+    .float {
+        position: absolute;
+        font-size: 30px;
+        animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+
+    .shake {
+        animation: shake 0.5s infinite;
+    }
+
+    @keyframes shake {
+        0% { transform: translate(1px, 1px); }
+        25% { transform: translate(-2px, 2px); }
+        50% { transform: translate(2px, -1px); }
+        75% { transform: translate(-1px, -2px); }
+        100% { transform: translate(1px, -1px); }
+    }
+
+    #music {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border: none;
+    }
+</style>
+</head>
+
+<body id="mainBody">
+
+<h1>Aira, Will You Be My Valentine? 🧡🐱</h1>
+<div class="counter">
+Click YES 21 times to unlock true love:
+<span id="count">0</span>/21 💘
+</div>
+
+<div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div id="message">
+    AIRA YOU DID ITTT 🧡🐱🐒<br>
+    You are officially my Valentine forever 🥰
+</div>
+
+<iframe id="music"
+src="https://www.youtube.com/embed/hII0JXUJNDo?autoplay=1&loop=1&playlist=hII0JXUJNDo"
+allow="autoplay">
+</iframe>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const countDisplay = document.getElementById("count");
+    const body = document.getElementById("mainBody");
+
+    let yesCount = 0;
+    let yesScale = 1;
+    let noScale = 1;
+
+    const yesTexts = [
+        "Yes 💖",
+        "Are you sure? 🥺",
+        "Really sure?? 🐱",
+        "Think carefully 👀",
+        "This is important 🧡",
+        "Orange cats approve 🐈",
+        "IKEA monkey agrees 🐒",
+        "Still clicking?? 😭",
+        "You're committed now 😌",
+        "No turning back 💘",
+        "This is destiny ✨",
+        "True love loading...",
+        "Almost there 😳",
+        "You love me fr",
+        "Admit it 😏",
+        "You can't resist",
+        "This is fate",
+        "Okay but actually",
+        "Last chance 👀",
+        "ARE YOU READY??",
+        "FINAL CLICK 💥"
+    ];
+
+    function moveNoButton() {
+        const x = Math.random() * (window.innerWidth - 120);
+        const y = Math.random() * (window.innerHeight - 120);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveNoButton);
+    noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveNoButton();
+    });
+
+    yesBtn.addEventListener("click", () => {
+        yesCount++;
+        countDisplay.textContent = yesCount;
+
+        if (yesTexts[yesCount - 1]) {
+            yesBtn.textContent = yesTexts[yesCount - 1];
+        }
+
+        yesScale += 0.1;
+        yesBtn.style.transform = `scale(${yesScale})`;
+
+        noScale -= 0.04;
+        if (noScale > 0.15) {
+            noBtn.style.transform = `scale(${noScale})`;
+        }
+
+        document.body.style.background =
+            `linear-gradient(135deg, #ff5e62, hsl(${yesCount * 20}, 90%, 65%))`;
+
+        if (yesCount === 20) {
+            body.classList.add("shake");
+        }
+
+        if (yesCount >= 21) {
+            body.classList.remove("shake");
+            message.style.display = "block";
+            launchCelebration();
+        }
+    });
+
+    function createFloating() {
+        const item = document.createElement("div");
+        item.classList.add("float");
+        const emojis = ["🐱","🐈","🧡","🐒","💖"];
+        item.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        item.style.left = Math.random() * 100 + "vw";
+        item.style.animationDuration = (Math.random() * 3 + 3) + "s";
+        document.body.appendChild(item);
+        setTimeout(() => item.remove(), 6000);
+    }
+
+    setInterval(createFloating, 350);
+
+    function launchCelebration() {
+        for (let i = 0; i < 100; i++) {
+            const confetti = document.createElement("div");
+            confetti.classList.add("float");
+            confetti.innerHTML = ["🧡","💖","🐱","🐒"][Math.floor(Math.random()*4)];
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.fontSize = "40px";
+            confetti.style.animationDuration = "3s";
+            document.body.appendChild(confetti);
+            setTimeout(() => confetti.remove(), 3000);
+        }
+    }
+</script>
+
+</body>
+</html>
